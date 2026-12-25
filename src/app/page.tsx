@@ -10,7 +10,26 @@ import {
   Mail,
 } from "lucide-react";
 
-
+const experiences = [
+   {
+    period: "Lead Student Coordinator",
+    title: "Hackathon Operations — Smart India Hackathon (SIH) Grand Finale 2023 ",
+    description:
+      "Managed on-ground event operations at O.P. Jindal University, including venue setup, interior arrangements, seating, logistics and coordination of people. Resolved participant queries and operational issues to ensure smooth execution.",
+  },
+  {
+    period: "INTERNSHIP",
+    title: "TiHAN, IIT Hyderabad",
+    description:
+      "Worked with autonomous vehicle data and gained exposure to hardware, research environments and technical operations.",
+  },
+  {
+    period: "ENTREPRENEURSHIP",
+    title: "Independent Chocolate Venture",
+    description:
+      "Explored a small chocolate manufacturing venture, working on product development, vendors and sales.",
+  },
+];
 
 const projects = [
   {
@@ -46,20 +65,7 @@ const projects = [
 
 
 
-const experiences = [
-  {
-    period: "INTERNSHIP",
-    title: "TiHAN, IIT Hyderabad",
-    description:
-      "Worked with autonomous vehicle data and gained exposure to hardware, research environments and technical operations.",
-  },
-  {
-    period: "ENTREPRENEURSHIP",
-    title: "Independent Chocolate Venture",
-    description:
-      "Explored a small chocolate manufacturing venture, working on product development, vendors and sales.",
-  },
-];
+
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -201,7 +207,33 @@ export default function Home() {
       </section>
 
 
-    
+{/* EXPERIENCE */}
+      <section id="experience" className="section">
+        <div className="container">
+          <SectionHeading
+            number="04"
+            subtitle="EXPERIENCE & LEARNING"
+            title="Where I've been."
+          />
+
+          <div className="experience-list">
+            {experiences.map((item) => (
+              <div className="experience-row" key={item.title}>
+                <span className="experience-period">
+                  {item.period}
+                </span>
+
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+
 {/* PROJECTS */}
 <section id="work" className="section">
   <div className="container">
@@ -289,31 +321,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* EXPERIENCE */}
-      <section id="experience" className="section">
-        <div className="container">
-          <SectionHeading
-            number="04"
-            subtitle="EXPERIENCE & LEARNING"
-            title="Where I've been."
-          />
-
-          <div className="experience-list">
-            {experiences.map((item) => (
-              <div className="experience-row" key={item.title}>
-                <span className="experience-period">
-                  {item.period}
-                </span>
-
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      
 
       {/* CONTACT */}
       <section id="contact" className="section">

@@ -382,8 +382,9 @@ a {
 
 .experience-period {
   color: #77777f;
-  font-size: 10px;
-  letter-spacing: 1px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
 }
 
 .experience-row h3 {
