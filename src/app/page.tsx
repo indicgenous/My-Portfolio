@@ -1,69 +1,386 @@
+
+"use client";
 import Image from "next/image";
+import treeImage from "./tree.png";
+import Link from "next/link";
+import { motion } from "motion/react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Mail,
+} from "lucide-react";
+
+
+
+const projects = [
+  {
+    number: "01",
+    category: "PRODUCT CONCEPT",
+    title: "WhatsApp Customer Operations",
+    description:
+      "Exploring how small businesses can manage customer conversations and everyday operations through WhatsApp and AI.",
+    tags: ["Product Thinking", "WhatsApp", "AI"],
+    status: "Concept",
+  },
+  {
+    number: "02",
+    category: "BUSINESS PROJECT",
+    title: "Chocolate Business Project",
+    description:
+      "A hands-on business experiment involving product development, vendor coordination, pricing and sales.",
+    tags: ["Entrepreneurship", "Business", "Sales"],
+    status: "Business Project",
+    href: "#",
+  },
+  {
+    number: "03",
+    category: "TECHNICAL PROJECT",
+    title: "Live Plotting of Sensor Data",
+    description:
+      "A system for streaming sensor data over Wi-Fi and visualising it through live graphs using Python and Matplotlib.",
+    tags: ["Python", "ROS", "Matplotlib", "Sockets"],
+    status: "Technical Project",
+    href: "/work/live-sensor-plotting",
+  },
+];
+
+
+
+const experiences = [
+  {
+    period: "INTERNSHIP",
+    title: "TiHAN, IIT Hyderabad",
+    description:
+      "Worked with autonomous vehicle data and gained exposure to hardware, research environments and technical operations.",
+  },
+  {
+    period: "ENTREPRENEURSHIP",
+    title: "Independent Chocolate Venture",
+    description:
+      "Explored a small chocolate manufacturing venture, working on product development, vendors and sales.",
+  },
+];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: "easeOut" as const },
+  },
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main>
+      {/* NAVIGATION */}
+      <nav className="navbar">
+        <div className="container nav-inner">
+          <a href="#" className="logo">
+            SM<span>.</span>
+          </a>
+
+          <div className="nav-links">
+            <a href="#about">About</a>
+            <a href="#work">Work</a>
+            <a href="#education">Education</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+          </div>
+
+          <a href="#contact" className="nav-contact">
+            Let's talk <ArrowUpRight size={15} />
+          </a>
+        </div>
+      </nav>
+
+      {/* HERO */}
+      <section className="hero container">
+        <div className="hero-art" aria-hidden="true">
+          <Image
+            src={treeImage}
+            alt=""
+            fill
+            priority
+            sizes="75vw"
+            className="hero-tree"
+          />
+        </div>
+        <motion.div
+          className="hero-content"
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: {},
+            visible: {
+              transition: { staggerChildren: 0.14 },
+            },
+          }}
+        >
+          <motion.div variants={fadeUp} className="availability">
+            <span className="status-dot" />
+            OPEN TO OPPORTUNITIES
+          </motion.div>
+
+          <motion.p variants={fadeUp} className="eyebrow hero-intro">
+            HELLO, I'M SIDDHARTH
+          </motion.p>
+
+          <motion.h1 variants={fadeUp} className="hero-title">
+            Curious mind.
+            <br />
+            <span>Problem solver.</span>
+            <br />
+            Builder at heart.
+          </motion.h1>
+
+          <motion.p variants={fadeUp} className="hero-description">
+            A B.Tech graduate interested in the intersection of
+            technology, business and product thinking. I enjoy
+            understanding problems, exploring ideas and turning
+            them into practical solutions.
+          </motion.p>
+
+          <motion.div variants={fadeUp} className="hero-actions">
+            <a href="#work" className="button-primary">
+              Explore my work <ArrowDown size={16} />
+            </a>
+
+            <a href="#about" className="button-secondary">
+              A little about me
+            </a>
+          </motion.div>
+        </motion.div>
+
+        <div className="hero-footer">
+          <span>TECHNOLOGY · BUSINESS · CURIOSITY</span>
+          <span>BASED IN INDIA</span>
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <section id="about" className="section">
+        <div className="container">
+          <SectionHeading
+            number="01"
+            subtitle="BEYOND THE RESUME"
+            title="A little about me."
+          />
+
+          <div className="about-grid">
+            <h3>
+              I like figuring out how things work, why problems
+              exist and what can be done to make them better.
+            </h3>
+
+            <div className="about-copy">
+              <p>
+                My background is in engineering, but my interests
+                extend beyond technology. I'm particularly drawn
+                to product development, business operations and
+                understanding how technology can solve practical
+                problems.
+              </p>
+
+              <p>
+                From working in a research environment to
+                experimenting with an entrepreneurial venture,
+                I've had opportunities to learn by taking
+                responsibility and figuring things out along
+                the way.
+              </p>
+
+              <p>
+                Currently, I'm exploring ideas, developing my
+                skills and looking for opportunities to learn,
+                contribute and build.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+    
+{/* PROJECTS */}
+<section id="work" className="section">
+  <div className="container">
+    <SectionHeading
+      number="02"
+      subtitle="THINGS I'VE WORKED ON"
+      title="Selected work."
+    />
+
+    <div className="projects-grid">
+      {projects.map((project, index) => (
+        <Link
+          key={project.number}
+          href={project.href || "#"}
+          className="project-card-link"
+        >
+          <motion.article
+            className="project-card"
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: index * 0.1 }}
+          >
+            <div className="project-top">
+              <span>{project.number}</span>
+              <span className="project-status">
+                {project.status}
+              </span>
+            </div>
+
+            <div>
+              <p className="eyebrow">{project.category}</p>
+              <h3>{project.title}</h3>
+              <p className="project-description">
+                {project.description}
+              </p>
+            </div>
+
+            <div className="tags">
+              {project.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+          </motion.article>
+        </Link>
+      ))}
+    </div>
+  </div>
+</section>
+
+
+
+      {/* EDUCATION */}
+      <section id="education" className="section">
+        <div className="container">
+          <SectionHeading
+            number="03"
+            subtitle="ACADEMIC BACKGROUND"
+            title="Where I learned."
+          />
+
+          <div className="experience-list">
+            <div className="experience-row">
+              <span className="experience-period">2021 — 2025</span>
+              <div>
+                <h3>B.Tech — Computer Science & Engineering</h3>
+                <p>O.P. Jindal University</p>
+                <p>
+                  Undergraduate degree in Computer Science and Engineering.
+                </p>
+              </div>
+            </div>
+
+            <div className="experience-row">
+              <span className="experience-period">2019 — 2021</span>
+              <div>
+                <h3>Higher Secondary — Class XII</h3>
+                <p>O.P. Jindal School, Raigarh</p>
+                <p>
+                  Science stream — Physics, Chemistry and Mathematics (PCM).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* EXPERIENCE */}
+      <section id="experience" className="section">
+        <div className="container">
+          <SectionHeading
+            number="04"
+            subtitle="EXPERIENCE & LEARNING"
+            title="Where I've been."
+          />
+
+          <div className="experience-list">
+            {experiences.map((item) => (
+              <div className="experience-row" key={item.title}>
+                <span className="experience-period">
+                  {item.period}
+                </span>
+
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="section">
+        <div className="container">
+          <p className="eyebrow">05 / GET IN TOUCH</p>
+
+          <h2 className="contact-title">
+            Have something
+            <br />
+            interesting in mind?
+          </h2>
+
+          <p className="contact-description">
+            I'm open to interesting opportunities, conversations
+            and collaborations. Feel free to reach out.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="mailto:YOUR_EMAIL@example.com"
+            className="button-primary contact-button"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+            <Mail size={17} /> Say hello
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+          <footer className="footer">
+            <span>© 2026 Siddharth Mishra</span>
+
+            <div className="social-links">
+              <a
+                href="https://github.com/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub ↗
+              </a>
+              <a
+                href="https://linkedin.com/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                LinkedIn ↗
+              </a>
+            </div>
+
+            <span>BUILT WITH CURIOSITY</span>
+          </footer>
         </div>
-      </main>
+      </section>
+    </main>
+  );
+}
+
+function SectionHeading({
+  number,
+  subtitle,
+  title,
+}: {
+  number: string;
+  subtitle: string;
+  title: string;
+}) {
+  return (
+    <div className="section-heading">
+      <p className="eyebrow">
+        {number} / {subtitle}
+      </p>
+      <h2>{title}</h2>
     </div>
   );
 }
